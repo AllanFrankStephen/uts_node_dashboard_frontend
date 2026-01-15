@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Lock, User, AlertCircle } from 'lucide-react';
+import { Lock, User, AlertCircle, Cpu, Wifi, Database } from 'lucide-react';
 
 function Login() {
     const { login } = useAuth();
@@ -24,10 +24,50 @@ function Login() {
     };
 
     return (
-        <div className="login-container">
-            <div className="login-card">
-                <h1 className="login-logo">Node Dashboard</h1>
-                <p className="login-subtitle">Sign in to manage your nodes</p>
+        <div className="login-container" style={{ position: 'relative', overflow: 'hidden' }}>
+            {/* Tech background elements */}
+            <div className="tech-bg">
+                <div className="tech-grid"></div>
+                <div className="floating-icon" style={{ top: '10%', left: '10%', animationDelay: '0s' }}>
+                    <Cpu size={40} strokeWidth={1} />
+                </div>
+                <div className="floating-icon" style={{ top: '20%', right: '15%', animationDelay: '1s' }}>
+                    <Wifi size={35} strokeWidth={1} />
+                </div>
+                <div className="floating-icon" style={{ bottom: '25%', left: '8%', animationDelay: '2s' }}>
+                    <Database size={38} strokeWidth={1} />
+                </div>
+                <div className="floating-icon" style={{ bottom: '15%', right: '10%', animationDelay: '0.5s' }}>
+                    <Cpu size={45} strokeWidth={1} />
+                </div>
+            </div>
+
+            <div className="login-card" style={{
+                backdropFilter: 'blur(10px)',
+                background: 'rgba(30, 32, 40, 0.85)',
+                border: '1px solid rgba(139, 92, 246, 0.2)',
+                boxShadow: '0 0 40px rgba(139, 92, 246, 0.15), 0 0 80px rgba(139, 92, 246, 0.05)'
+            }}>
+                {/* Logo */}
+                <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
+                    <img
+                        src={`${import.meta.env.BASE_URL}logo.png`}
+                        alt="Unique Technologies"
+                        style={{
+                            maxWidth: '200px',
+                            height: 'auto',
+                            filter: 'drop-shadow(0 0 10px rgba(139, 92, 246, 0.3))'
+                        }}
+                    />
+                </div>
+
+                <h1 className="login-logo" style={{
+                    background: 'linear-gradient(135deg, #8b5cf6, #06b6d4)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text'
+                }}>Venue Dashboard</h1>
+                <p className="login-subtitle">Sign in to manage the venue</p>
 
                 {error && (
                     <div className="toast error" style={{ marginBottom: '1rem' }}>
@@ -55,7 +95,12 @@ function Login() {
                             <input
                                 type="text"
                                 className="form-input"
-                                style={{ paddingLeft: '2.75rem' }}
+                                style={{
+                                    paddingLeft: '2.75rem',
+                                    background: 'rgba(0, 0, 0, 0.3)',
+                                    border: '1px solid rgba(139, 92, 246, 0.3)',
+                                    transition: 'all 0.3s ease'
+                                }}
                                 placeholder="Enter your username"
                                 value={username}
                                 onChange={(e) => setUsername(e.target.value)}
@@ -80,7 +125,12 @@ function Login() {
                             <input
                                 type="password"
                                 className="form-input"
-                                style={{ paddingLeft: '2.75rem' }}
+                                style={{
+                                    paddingLeft: '2.75rem',
+                                    background: 'rgba(0, 0, 0, 0.3)',
+                                    border: '1px solid rgba(139, 92, 246, 0.3)',
+                                    transition: 'all 0.3s ease'
+                                }}
                                 placeholder="Enter your password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
@@ -92,7 +142,15 @@ function Login() {
                     <button
                         type="submit"
                         className="btn btn-primary"
-                        style={{ width: '100%', padding: '0.875rem', marginTop: '1rem' }}
+                        style={{
+                            width: '100%',
+                            padding: '0.875rem',
+                            marginTop: '1rem',
+                            background: 'linear-gradient(135deg, #8b5cf6, #06b6d4)',
+                            border: 'none',
+                            boxShadow: '0 4px 15px rgba(139, 92, 246, 0.4)',
+                            transition: 'all 0.3s ease'
+                        }}
                         disabled={loading}
                     >
                         {loading ? (
@@ -103,15 +161,69 @@ function Login() {
                     </button>
                 </form>
 
-                <div style={{ marginTop: '2rem', padding: '1rem', background: 'var(--bg-tertiary)', borderRadius: '8px' }}>
-                    <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
-                        Default admin credentials:
+                <div style={{
+                    marginTop: '2rem',
+                    padding: '1rem',
+                    background: 'rgba(139, 92, 246, 0.1)',
+                    borderRadius: '8px',
+                    border: '1px solid rgba(139, 92, 246, 0.2)',
+                    textAlign: 'center'
+                }}>
+                    <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: 0 }}>
+                        Contact admin for access
                     </p>
-                    <code style={{ fontSize: '0.8rem', color: 'var(--primary)' }}>
-                        admin / admin123
-                    </code>
                 </div>
             </div>
+
+            <style>{`
+                .tech-bg {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    pointer-events: none;
+                    z-index: 0;
+                }
+                
+                .tech-grid {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background-image: 
+                        linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+                    background-size: 50px 50px;
+                }
+                
+                .floating-icon {
+                    position: absolute;
+                    color: rgba(139, 92, 246, 0.15);
+                    animation: float 6s ease-in-out infinite;
+                }
+                
+                @keyframes float {
+                    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.15; }
+                    50% { transform: translateY(-20px) rotate(5deg); opacity: 0.25; }
+                }
+                
+                .login-card {
+                    position: relative;
+                    z-index: 1;
+                }
+                
+                .form-input:focus {
+                    border-color: rgba(139, 92, 246, 0.6) !important;
+                    box-shadow: 0 0 15px rgba(139, 92, 246, 0.2) !important;
+                }
+                
+                .btn-primary:hover:not(:disabled) {
+                    transform: translateY(-2px);
+                    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5) !important;
+                }
+            `}</style>
         </div>
     );
 }
