@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/uts_node_dashboard/', // GitHub Pages repo name
+  base: '/uts_node_dashboard_frontend/', // GitHub Pages repo name
   server: {
     proxy: {
       '/api': {
