@@ -57,7 +57,7 @@ function AppRoutes() {
 
 function App() {
   return (
-    <Router>
+    <Router basename="/uts_node_dashboard_frontend">
       <AuthProvider>
         <AppRoutes />
       </AuthProvider>
